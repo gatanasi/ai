@@ -31,6 +31,10 @@ Skills live in `skills/<name>/SKILL.md`. If a task matches a skill — even part
 5. **Use subagents for research.** When your tool supports them, offload exploration and parallel analysis to subagents (one focused task each) to keep the main context clean.
 6. **Simplicity first.** Make every change as simple as possible; impact minimal code.
 
+## Secrets & SOPS
+
+Never decrypt full SOPS-encrypted files (`sops -d` / `sops decrypt`) into tool output or chat context, and never read private key material (e.g. `~/.config/sops/age/keys.txt`). To add or update a key in an encrypted file without exposing other secrets, edit it in place with `sops set` — for dotenv files, `sops set --input-type dotenv --output-type dotenv <file> '["KEY"]' '"value"'` (prefer `--value-stdin` or `--value-file` so secret values stay out of command lines and process lists). Never write or commit decrypted plaintext `.env` files.
+
 ## PR Review Protocol
 
 When asked to process PR comments: fetch inline comments and review threads (prefer the `gh-axi` skill when available, else `gh` CLI or GitHub MCP); triage each as accept / adapt / decline against repo best practices — don't blindly comply with bad suggestions, propose the better alternative; apply fixes holistically, not line-by-line; then resolve the threads and report what was fixed and what needs reviewer input.
