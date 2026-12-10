@@ -35,6 +35,10 @@ Skills live in `skills/<name>/SKILL.md`. If a task matches a skill — even part
 
 Never decrypt full SOPS-encrypted files (`sops -d` / `sops decrypt`) into tool output or chat context, and never read private key material (e.g. `~/.config/sops/age/keys.txt`). To add or update a key in an encrypted file without exposing other secrets, edit it in place with `sops set` — for dotenv files, `sops set --input-type dotenv --output-type dotenv <file> '["KEY"]' '"value"'` (prefer `--value-stdin` or `--value-file` so secret values stay out of command lines and process lists). Never write or commit decrypted plaintext `.env` files.
 
+## Installing Tools
+
+When `mise` is installed, add global CLIs and runtimes through it so they survive runtime upgrades and get updated: `mise use -g npm:<pkg>` instead of `npm install -g`, `mise use -g go:<module>` instead of `go install`, and `mise use -g <tool>` for anything listed by `mise registry <tool>` instead of curl installers or tarballs. Project dependencies stay in the project's own package manager.
+
 ## PR Review Protocol
 
 When asked to process PR comments: fetch inline comments and review threads (prefer the `gh-axi` skill when available, else `gh` CLI or GitHub MCP); triage each as accept / adapt / decline against repo best practices — don't blindly comply with bad suggestions, propose the better alternative; apply fixes holistically, not line-by-line; then resolve the threads and report what was fixed and what needs reviewer input.
