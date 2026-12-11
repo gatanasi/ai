@@ -15,6 +15,7 @@ Skills live in `skills/<name>/SKILL.md`. If a task matches a skill — even part
 | BUILD | Implementing anything | `incremental-implementation` + `test-driven-development` |
 | BUILD | UI work / API design / framework code | `frontend-ui-engineering` / `api-and-interface-design` / `source-driven-development` |
 | BUILD | Auth, database/SQL, or error-handling design | `auth-implementation-patterns` / `sql-optimization-patterns` / `error-handling-patterns` |
+| BUILD | Library, framework, SDK, API, or CLI docs lookup | `context7-mcp` |
 | VERIFY | Bug, failure, unexpected behavior | `debugging-strategies` |
 | VERIFY | Browser-based behavior | `chrome-devtools-axi` (live verification), `e2e-testing-patterns` (automated tests) |
 | REVIEW | Code review | `code-review-and-quality` |
