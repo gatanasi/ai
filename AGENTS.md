@@ -14,6 +14,7 @@ Skills live in `skills/<name>/SKILL.md`. If a task matches a skill — even part
 | PLAN | Spec exists, needs breakdown | `planning-and-task-breakdown` |
 | BUILD | Implementing anything | `incremental-implementation` + `test-driven-development` |
 | BUILD | UI work / API design / framework code | `frontend-ui-engineering` / `api-and-interface-design` / `source-driven-development` |
+| BUILD | Visual direction for new or reshaped UI (palette, typography, layout) | `frontend-design`, then `frontend-ui-engineering` to build it |
 | BUILD | Auth, database/SQL, or error-handling design | `auth-implementation-patterns` / `sql-optimization-patterns` / `error-handling-patterns` |
 | BUILD | Library, framework, SDK, API, or CLI docs lookup | `context7-mcp` |
 | VERIFY | Bug, failure, unexpected behavior | `debugging-strategies` |

@@ -1,0 +1,10 @@
+# Opens a PR whenever an upstream skills submodule (vendor/) moves past its
+# pinned commit. Each submodule tracks the `branch` set in .gitmodules.
+version: 2
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    commit-message:
+      prefix: "chore(skills)"

@@ -26,6 +26,10 @@ reviewable, and production-minded.
 | `AGENTS.md` | Top-level operating standard for agents working in a repo. |
 | `agents/` | Focused agent personas for code review, security auditing, and testing. |
 | `skills/` | Reusable workflows for planning, implementation, debugging, testing, UI work, security, shipping, and related engineering tasks. |
+| `vendor/` | Upstream skill repos as git submodules. `skills/` symlinks to the skills it uses (e.g. `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills)). Dependabot opens a PR when upstream moves. |
+
+Clone with `git clone --recurse-submodules`, then `git config submodule.recurse true`
+so `git pull` also moves the submodules to the pinned commit.
 
 ## How I Use It
 
