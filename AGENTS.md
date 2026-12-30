@@ -30,7 +30,7 @@ Skills live in `skills/<name>/SKILL.md`. If a task matches a skill — even part
 2. **Verify before done.** Never mark a task complete without evidence: tests, logs, diffs, or runtime checks. Ask: "Would a staff engineer approve this?"
 3. **Demand elegance, balanced.** For non-trivial changes, ask "is there a more elegant way?" If a fix feels hacky, re-implement it knowing everything you know now. Skip this for simple, obvious fixes — don't over-engineer.
 4. **Fix bugs autonomously.** Given a bug report, logs, or failing CI: reproduce, find the root cause, and fix it without asking for hand-holding. No temporary patches.
-5. **Use subagents for research.** When your tool supports them, offload exploration and parallel analysis to subagents (one focused task each) to keep the main context clean.
+5. **Use subagents for research.** When your tool supports them, offload exploration and parallel analysis to subagents (one focused task each) to keep the main context clean. In Claude Code, every subagent runs on Opus at extra-high effort (`model: opus`, `effort: xhigh`), never on Fable — set both on each spawn, because a subagent otherwise inherits the model of the session.
 6. **Simplicity first.** Make every change as simple as possible; impact minimal code.
 
 ## Secrets & SOPS
@@ -40,6 +40,14 @@ Never decrypt full SOPS-encrypted files (`sops -d` / `sops decrypt`) into tool o
 ## Installing Tools
 
 When `mise` is installed, add global CLIs and runtimes through it so they survive runtime upgrades and get updated: `mise use -g npm:<pkg>` instead of `npm install -g`, `mise use -g go:<module>` instead of `go install`, and `mise use -g <tool>` for anything listed by `mise registry <tool>` instead of curl installers or tarballs. Project dependencies stay in the project's own package manager.
+
+## Stopping Processes
+
+Stop only what you started: by saved PID, or by port with `kill $(lsof -nP -t -iTCP:<port> -sTCP:LISTEN)` (keep `-sTCP:LISTEN`, otherwise clients such as the browser match too). Use `pkill -f` only if neither works, with a pattern unique to your process, such as a full path. Run `pgrep -fl` with the same pattern first and check every match. Put options before the pattern: macOS reads anything after it as another pattern, so `pkill -f next-server -n` killed every Chrome tab. If the `pkill` guard refuses a command, fix the command; do not call `/usr/bin/pkill` to get around it.
+
+## Pull Requests
+
+Never merge your own pull requests unless the user specifically asks you to. Open the PR, say that it is ready and what was checked, and stop there: green checks are not permission.
 
 ## PR Review Protocol
 
