@@ -45,6 +45,10 @@ When `mise` is installed, add global CLIs and runtimes through it so they surviv
 
 Stop only what you started: by saved PID, or by port with `kill $(lsof -nP -t -iTCP:<port> -sTCP:LISTEN)` (keep `-sTCP:LISTEN`, otherwise clients such as the browser match too). Use `pkill -f` only if neither works, with a pattern unique to your process, such as a full path. Run `pgrep -fl` with the same pattern first and check every match. Put options before the pattern: macOS reads anything after it as another pattern, so `pkill -f next-server -n` killed every Chrome tab. If the `pkill` guard refuses a command, fix the command; do not call `/usr/bin/pkill` to get around it.
 
+## Enterprise GitLab
+
+On the user's Mac and devbox, the company's self-hosted GitLab (a `git.*` or `gitlab.*` company host, not gitlab.com; `~/projects/AGENTS.md` names the hosts) is never reachable. This is permanent, not an outage, so do not even try: no `git clone`, `fetch`, `pull`, `push` or `ls-remote` against it, no `glab`, API or MCP calls, no opening its URLs, no "quick check", no retry, and no workaround (VPN, proxy, tunnel, other credentials). Leave its URLs in files as they are. If a task needs something from it, say so, do the rest without it, and ask the user for the files. GitHub works as usual.
+
 ## Pull Requests
 
 Never merge your own pull requests unless the user specifically asks you to. Open the PR, say that it is ready and what was checked, and stop there: green checks are not permission.
